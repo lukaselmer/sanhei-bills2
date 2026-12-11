@@ -63,7 +63,7 @@ describe('BillPrintComponent', () => {
   }))
 
   it('renders the title and calls markAsPrinted', fakeAsync(() => {
-    const service: BillsService = TestBed.get(BillsService)
+    const service: BillsService = TestBed.inject(BillsService)
     spyOn(service, 'markAsPrinted')
 
     fixture.detectChanges()

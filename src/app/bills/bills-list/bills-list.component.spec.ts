@@ -54,8 +54,8 @@ describe('BillsListComponent', () => {
 
   describe('construction', () => {
     it('reads the params from the activated route', fakeAsync(() => {
-      const router: Router = TestBed.get(Router)
-      const service: BillsService = TestBed.get(BillsService)
+      const router: Router = TestBed.inject(Router)
+      const service: BillsService = TestBed.inject(BillsService)
       spyOn(service, 'search').and.callThrough()
       router.navigate(['/bills'], {
         queryParams: {
@@ -133,7 +133,7 @@ describe('BillsListComponent', () => {
     }))
 
     it('should search through the bills', fakeAsync(() => {
-      const router: Router = TestBed.get(Router)
+      const router: Router = TestBed.inject(Router)
       fixture.detectChanges()
       expect((component as any).searchTermStream.getValue()).toEqual({
         term: '',
@@ -151,7 +151,7 @@ describe('BillsListComponent', () => {
 
     it('should load more bills', fakeAsync(() => {
       fixture.detectChanges()
-      const router: Router = TestBed.get(Router)
+      const router: Router = TestBed.inject(Router)
       spyOn(router, 'navigate').and.returnValue(Promise.resolve(true))
       const compiled = fixture.debugElement.nativeElement
       const element = compiled.querySelector('.load-more button')
@@ -162,7 +162,7 @@ describe('BillsListComponent', () => {
     }))
 
     it('should edit the bills', fakeAsync(() => {
-      const router: Router = TestBed.get(Router)
+      const router: Router = TestBed.inject(Router)
       fixture.detectChanges()
       spyOn(router, 'navigate').and.returnValue(Promise.resolve(true))
       const compiled = fixture.debugElement.nativeElement

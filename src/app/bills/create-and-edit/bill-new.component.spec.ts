@@ -87,7 +87,7 @@ describe('BillNewComponent', () => {
   }))
 
   it('submits the form', () => {
-    const service: BillsService = TestBed.get(BillsService)
+    const service: BillsService = TestBed.inject(BillsService)
     spyOn(service, 'createBill')
     const abortSpy = spyOn(component, 'navigateToIndex').and.returnValue()
 
@@ -106,7 +106,7 @@ describe('BillNewComponent', () => {
   })
 
   it('aborts editing', fakeAsync(() => {
-    const router: Router = TestBed.get(Router)
+    const router: Router = TestBed.inject(Router)
     fixture.detectChanges()
     spyOn(router, 'navigate').and.returnValue(Promise.resolve(true))
     const compiled = fixture.debugElement.nativeElement
