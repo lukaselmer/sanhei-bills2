@@ -61,3 +61,6 @@ googleServiceAccountKey.json
 
 # Yarn 4
 .yarn/
+
+# AI agent worktrees
+.claude/worktrees/
