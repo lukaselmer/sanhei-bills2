@@ -1,8 +1,9 @@
-import * as admin from 'firebase-admin'
+import { initializeApp } from 'firebase-admin/app'
+import { getDatabase } from 'firebase-admin/database'
 import { dateForUID } from './date-helper'
 import { onValueCreated } from 'firebase-functions/database'
 
-admin.initializeApp()
+initializeApp()
 
 /**
  * There is a race condition in updateBillIds: it can happen that the same bill
@@ -20,8 +21,7 @@ export const updateBillIdsV3 = onValueCreated(
     const data = event.data
     if (data.val().humanId) return data.ref.update({ id: data.key })
 
-    const snapshot = await admin
-      .database()
+    const snapshot = await getDatabase()
       .ref('billing/bills')
       .orderByChild('humanId')
       .limitToLast(1)
