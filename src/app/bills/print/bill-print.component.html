@@ -1,111 +1,131 @@
-<article *ngIf="billView" contenteditable>
-  <section class="address">
-    <em>{{ billView.addressView.firstLine }}</em>
-    <div *ngFor="let addressLine of billView.addressView.middleLines">
-      {{ addressLine }}
-    </div>
-    <em>{{ billView.addressView.lastLine }}</em>
-  </section>
-
-  <section class="date">Zürich, {{ billView.billedAtDate | date: 'longDate' }}</section>
-
-  <section>
-    <h1>{{ billView.billType }} {{ billView.uid }}</h1>
-    <h2>{{ billView.title }}</h2>
-  </section>
-
-  <section class="contract-attributes">
-    <div *ngIf="billView.billType === 'Rechnung'">
-      <div>Rechnungsnummer</div>
-      <div>{{ billView.uid }}</div>
-    </div>
-    <div *ngIf="billView.ordererName">
-      <div>Auftraggeber/Nr.</div>
-      <div>{{ billView.ordererName }}</div>
-    </div>
-    <div *ngIf="billView.ownerName">
-      <div>Eigentümer</div>
-      <div>{{ billView.ownerName }}</div>
-    </div>
-    <div *ngIf="billView.workedAt">
-      <div>Ausgeführte Arbeiten am</div>
-      <div *ngIf="isDate(billView.workedAt)">
-        {{ parseDate(billView.workedAt) | date: 'longDate' }}
-      </div>
-      <div *ngIf="!isDate(billView.workedAt)">{{ billView.workedAt }}</div>
-    </div>
-  </section>
-
-  <section>
-    <h3>{{ billView.descriptionTitle }}</h3>
-    <p *ngFor="let description of billView.descriptionParagraphs">{{ description }}</p>
-  </section>
-
-  <section class="contents">
-    <header>
-      <div>Posten</div>
-      <div>Dimension</div>
-      <div>Anzahl</div>
-      <div>Preis CHF</div>
-    </header>
-    @for (articleView of billView.articles; track articleView) {
-      @if (articleView.isGap) {
-        <div class="gap" [style.marginTop.px]="articleView.gap"></div>
-      } @else {
-        <div class="article">
-          <div>{{ articleView.article.description }}</div>
-          <div>{{ articleView.article.dimension }}</div>
-          <div>{{ articleView.article.amount }}</div>
-          <div>{{ articleView.article.price | number: '1.2-2' }}</div>
-          <div>{{ articleView.totalPrice | number: '1.2-2' }}</div>
+@if (billView) {
+  <article contenteditable>
+    <section class="address">
+      <em>{{ billView.addressView.firstLine }}</em>
+      @for (addressLine of billView.addressView.middleLines; track addressLine) {
+        <div>
+          {{ addressLine }}
         </div>
       }
+      <em>{{ billView.addressView.lastLine }}</em>
+    </section>
+    <section class="date">Zürich, {{ billView.billedAtDate | date: 'longDate' }}</section>
+    <section>
+      <h1>{{ billView.billType }} {{ billView.uid }}</h1>
+      <h2>{{ billView.title }}</h2>
+    </section>
+    <section class="contract-attributes">
+      @if (billView.billType === 'Rechnung') {
+        <div>
+          <div>Rechnungsnummer</div>
+          <div>{{ billView.uid }}</div>
+        </div>
+      }
+      @if (billView.ordererName) {
+        <div>
+          <div>Auftraggeber/Nr.</div>
+          <div>{{ billView.ordererName }}</div>
+        </div>
+      }
+      @if (billView.ownerName) {
+        <div>
+          <div>Eigentümer</div>
+          <div>{{ billView.ownerName }}</div>
+        </div>
+      }
+      @if (billView.workedAt) {
+        <div>
+          <div>Ausgeführte Arbeiten am</div>
+          @if (isDate(billView.workedAt)) {
+            <div>
+              {{ parseDate(billView.workedAt) | date: 'longDate' }}
+            </div>
+          }
+          @if (!isDate(billView.workedAt)) {
+            <div>{{ billView.workedAt }}</div>
+          }
+        </div>
+      }
+    </section>
+    <section>
+      <h3>{{ billView.descriptionTitle }}</h3>
+      @for (description of billView.descriptionParagraphs; track description) {
+        <p>{{ description }}</p>
+      }
+    </section>
+    <section class="contents">
+      <header>
+        <div>Posten</div>
+        <div>Dimension</div>
+        <div>Anzahl</div>
+        <div>Preis CHF</div>
+      </header>
+      @for (articleView of billView.articles; track articleView) {
+        @if (articleView.isGap) {
+          <div class="gap" [style.marginTop.px]="articleView.gap"></div>
+        } @else {
+          <div class="article">
+            <div>{{ articleView.article.description }}</div>
+            <div>{{ articleView.article.dimension }}</div>
+            <div>{{ articleView.article.amount }}</div>
+            <div>{{ articleView.article.price | number: '1.2-2' }}</div>
+            <div>{{ articleView.totalPrice | number: '1.2-2' }}</div>
+          </div>
+        }
+      }
+      <div class="totals gross">
+        <div>Brutto</div>
+        <div></div>
+        <div></div>
+        <div>{{ billView.totalNet | number: '1.2-2' }}</div>
+      </div>
+      @if (billView.discount) {
+        <div class="totals">
+          <div>Rabatt</div>
+          <div>-{{ billView.discount | number: '1.1-1' }} %</div>
+          <div>{{ billView.totalNet | number: '1.2-2' }}</div>
+          <div>-{{ billView.totalDiscount | number: '1.2-2' }}</div>
+        </div>
+      }
+      @if (billView.cashback) {
+        <div class="totals">
+          <div>Skonto</div>
+          <div>-{{ billView.cashback | number: '1.1-1' }} %</div>
+          <div>{{ billView.totalAfterDiscount | number: '1.2-2' }}</div>
+          <div>-{{ billView.totalCashback | number: '1.2-2' }}</div>
+        </div>
+      }
+      <div class="totals vat">
+        <div>MWSt CHE-105.833.781</div>
+        <div>{{ billView.vat | number: '1.1-1' }} %</div>
+        <div>{{ billView.totalAfterCashback | number: '1.2-2' }}</div>
+        <div>{{ billView.totalVat | number: '1.2-2' }}</div>
+      </div>
+      <div class="totals net">
+        <div>Total netto inkl. MWSt</div>
+        <div></div>
+        <div>CHF</div>
+        <div>{{ billView.totalGross | number: '1.2-2' }}</div>
+      </div>
+    </section>
+    @if (billView.billType === 'Rechnung') {
+      <footer>
+        <p>Zahlungskonditionen: {{ billView.paymentDeadlineInDays }} Tage netto.</p>
+        <p>Besten Dank für Ihren Auftrag.</p>
+      </footer>
     }
-    <div class="totals gross">
-      <div>Brutto</div>
-      <div></div>
-      <div></div>
-      <div>{{ billView.totalNet | number: '1.2-2' }}</div>
-    </div>
-    <div class="totals" *ngIf="billView.discount">
-      <div>Rabatt</div>
-      <div>-{{ billView.discount | number: '1.1-1' }} %</div>
-      <div>{{ billView.totalNet | number: '1.2-2' }}</div>
-      <div>-{{ billView.totalDiscount | number: '1.2-2' }}</div>
-    </div>
-    <div class="totals" *ngIf="billView.cashback">
-      <div>Skonto</div>
-      <div>-{{ billView.cashback | number: '1.1-1' }} %</div>
-      <div>{{ billView.totalAfterDiscount | number: '1.2-2' }}</div>
-      <div>-{{ billView.totalCashback | number: '1.2-2' }}</div>
-    </div>
-    <div class="totals vat">
-      <div>MWSt CHE-105.833.781</div>
-      <div>{{ billView.vat | number: '1.1-1' }} %</div>
-      <div>{{ billView.totalAfterCashback | number: '1.2-2' }}</div>
-      <div>{{ billView.totalVat | number: '1.2-2' }}</div>
-    </div>
-    <div class="totals net">
-      <div>Total netto inkl. MWSt</div>
-      <div></div>
-      <div>CHF</div>
-      <div>{{ billView.totalGross | number: '1.2-2' }}</div>
-    </div>
-  </section>
-
-  <footer *ngIf="billView.billType === 'Rechnung'">
-    <p>Zahlungskonditionen: {{ billView.paymentDeadlineInDays }} Tage netto.</p>
-    <p>Besten Dank für Ihren Auftrag.</p>
-  </footer>
-  <footer *ngIf="billView.billType !== 'Rechnung'">
-    <p>
-      Unvorhergesehene Arbeiten werden mit Ihnen besprochen und allenfalls in Regie ausgeführt.
-      Minderleistungen werden selbstverständlich in Abzug gebracht.
-    </p>
-    <p>
-      Wir danken für Ihre Anfrage und freuen uns, wenn wir die offerierten Arbeiten ausführen dürfen.
-      Eine fachgerechte und speditive Arbeitsausführung sichern wir Ihnen schon heute zu.
-    </p>
-    <p>Freundliche Grüsse</p>
-  </footer>
-</article>
+    @if (billView.billType !== 'Rechnung') {
+      <footer>
+        <p>
+          Unvorhergesehene Arbeiten werden mit Ihnen besprochen und allenfalls in Regie ausgeführt.
+          Minderleistungen werden selbstverständlich in Abzug gebracht.
+        </p>
+        <p>
+          Wir danken für Ihre Anfrage und freuen uns, wenn wir die offerierten Arbeiten ausführen dürfen.
+          Eine fachgerechte und speditive Arbeitsausführung sichern wir Ihnen schon heute zu.
+        </p>
+        <p>Freundliche Grüsse</p>
+      </footer>
+    }
+  </article>
+}

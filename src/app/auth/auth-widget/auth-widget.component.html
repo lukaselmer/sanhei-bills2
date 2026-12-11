@@ -1,14 +1,15 @@
 <section>
-  <mat-spinner
-    *ngIf="userSession.status === 'unknown'"
-    diameter="40"
-    strokeWidth="6"
-    color="accent"
-  ></mat-spinner>
-  <div *ngIf="userSession.status === 'signedOut'">
-    <button mat-raised-button (click)="login()">Sign in</button>
-  </div>
-  <div *ngIf="userSession.status === 'signedIn'">
-    <sb-account-info [user]="userSession.user"></sb-account-info>
-  </div>
+  @if (userSession.status === 'unknown') {
+    <mat-spinner diameter="40" strokeWidth="6" color="accent"></mat-spinner>
+  }
+  @if (userSession.status === 'signedOut') {
+    <div>
+      <button mat-raised-button (click)="login()">Sign in</button>
+    </div>
+  }
+  @if (userSession.status === 'signedIn') {
+    <div>
+      <sb-account-info [user]="userSession.user"></sb-account-info>
+    </div>
+  }
 </section>

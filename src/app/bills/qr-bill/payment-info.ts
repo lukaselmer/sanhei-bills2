@@ -1,9 +1,9 @@
 import { BillView } from '../bill-view'
-import type { data } from 'swissqrbill/lib/swissqrbill'
-import { isQRIBAN, calculateQRReferenceChecksum } from 'swissqrbill/lib/utils'
+import type { Data } from 'swissqrbill/types'
+import { isQRIBAN, calculateQRReferenceChecksum } from 'swissqrbill/utils'
 import { exactLen } from '../../utils/string'
 
-export async function paymentInfo(bill: BillView): Promise<data> {
+export async function paymentInfo(bill: BillView): Promise<Data> {
   const addressView = bill.addressView
   return {
     currency: 'CHF',
@@ -11,7 +11,7 @@ export async function paymentInfo(bill: BillView): Promise<data> {
     creditor: {
       name: 'Sanhei AG',
       address: 'Georg-Kempf-Strasse',
-      houseNumber: '26',
+      buildingNumber: '26',
       city: 'Zürich',
       zip: '8046',
       country: 'CH',
@@ -19,7 +19,7 @@ export async function paymentInfo(bill: BillView): Promise<data> {
     },
     amount: bill.totalGross,
     message: `${bill.billType} ${bill.uid}`,
-    debitor: {
+    debtor: {
       name: addressView.billName,
       ...streetAndBuildingNumber(addressView.billAddress),
       zip: addressView.billZip,
@@ -32,8 +32,8 @@ export async function paymentInfo(bill: BillView): Promise<data> {
 function streetAndBuildingNumber(line: string) {
   const match = /^(?<street>.+)\s(?<buildingNumber>\d\S{0,15})$/.exec(line.trim())
   return match?.groups ?
-      { address: match.groups['street'], houseNumber: match.groups['buildingNumber'] }
-    : { address: line, houseNumber: '' }
+      { address: match.groups['street'], buildingNumber: match.groups['buildingNumber'] }
+    : { address: line }
 }
 
 async function calculateReferenceNumber(billView: BillView) {

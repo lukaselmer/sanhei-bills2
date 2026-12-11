@@ -20,14 +20,7 @@
             "assets": ["src/assets", "src/favicons", "src/favicon.ico"],
             "styles": ["src/scss/global.scss"],
             "scripts": [],
-            "allowedCommonJsDependencies": [
-              "firebase",
-              "firebase/app",
-              "diacritics",
-              "swissqrbill/lib/utils",
-              "swissqrbill/lib/browser",
-              "file-saver"
-            ],
+            "allowedCommonJsDependencies": ["firebase", "firebase/app", "diacritics", "file-saver"],
             "aot": false,
             "extractLicenses": false,
             "sourceMap": true,
