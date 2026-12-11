@@ -10,7 +10,8 @@ export async function paymentInfo(bill: BillView): Promise<data> {
     reference: await calculateReferenceNumber(bill),
     creditor: {
       name: 'Sanhei AG',
-      address: 'Georg-Kempf-Strasse 26',
+      address: 'Georg-Kempf-Strasse',
+      houseNumber: '26',
       city: 'Zürich',
       zip: '8046',
       country: 'CH',
@@ -20,12 +21,19 @@ export async function paymentInfo(bill: BillView): Promise<data> {
     message: `${bill.billType} ${bill.uid}`,
     debitor: {
       name: addressView.billName,
-      address: addressView.billAddress,
+      ...streetAndBuildingNumber(addressView.billAddress),
       zip: addressView.billZip,
       city: addressView.billCity,
       country: addressView.billCountry,
     },
   }
+}
+
+function streetAndBuildingNumber(line: string) {
+  const match = /^(?<street>.+)\s(?<buildingNumber>\d\S{0,15})$/.exec(line.trim())
+  return match?.groups ?
+      { address: match.groups['street'], houseNumber: match.groups['buildingNumber'] }
+    : { address: line, houseNumber: '' }
 }
 
 async function calculateReferenceNumber(billView: BillView) {
