@@ -41,7 +41,7 @@
     "@angular/language-service": "^21.2.27",
     "@types/diacritics": "^1.3.1",
     "@types/file-saver": "^2.0.3",
-    "@types/node": "^22.10.2",
+    "@types/node": "^26.6.11",
     "@vitest/browser-playwright": "^4.1.12",
     "firebase-tools": "^15.38.1",
     "playwright": "1.65.2",
