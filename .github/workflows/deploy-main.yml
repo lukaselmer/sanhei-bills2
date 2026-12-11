@@ -6,8 +6,8 @@ jobs:
   deploy-main:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .tool-versions
       - run: npm install --global corepack@0.36.0 && corepack enable
@@ -17,7 +17,7 @@ jobs:
 
       - run: cd functions && yarn run ci-before-build && cd ..
       - run: yarn run ci-before-build
-      - uses: 'google-github-actions/auth@v2'
+      - uses: 'google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed' # v2.1.13
         with:
           credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_SANHEI_BILLS }}'
       - run: yarn run deploy-main
