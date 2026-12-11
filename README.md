@@ -1,15 +1,10 @@
-[![Build Status](https://travis-ci.org/lukaselmer/sanhei-bills2.svg?branch=main)](https://travis-ci.org/lukaselmer/sanhei-bills2)
-[![Code Climate](https://codeclimate.com/github/lukaselmer/sanhei-bills2/badges/gpa.svg)](https://codeclimate.com/github/lukaselmer/sanhei-bills2)
-[![Code Climate Test Coverage](https://codeclimate.com/github/lukaselmer/sanhei-bills2/badges/coverage.svg)](https://codeclimate.com/github/lukaselmer/sanhei-bills2/coverage)
-[![Code Climate Issue Count](https://codeclimate.com/github/lukaselmer/sanhei-bills2/badges/issue_count.svg)](https://codeclimate.com/github/lukaselmer/sanhei-bills2)
-[![Known Vulnerabilities](https://snyk.io/test/github/lukaselmer/sanhei-bills2/badge.svg)](https://snyk.io/test/github/lukaselmer/sanhei-bills2)
-[![Greenkeeper badge](https://badges.greenkeeper.io/lukaselmer/sanhei-bills2.svg)](https://greenkeeper.io/)
-[![codecov](https://codecov.io/gh/lukaselmer/sanhei-bills2/branch/main/graph/badge.svg)](https://codecov.io/gh/lukaselmer/sanhei-bills2)
-[![codebeat badge](https://codebeat.co/badges/7684be16-7c66-4f2d-b366-4410018d7326)](https://codebeat.co/projects/github-com-lukaselmer-sanhei-bills2-master)
+```
+This was the Sanhei Bills Tool 2
+Going private now
+So Long, and Thanks for All the Fish
+```
 
-# Sanhei Bills 2
-
-The Sanhei Bills Tool
+# Sanhei Bills 2 (legacy)
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.2.0.
 
