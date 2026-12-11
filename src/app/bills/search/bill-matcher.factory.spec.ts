@@ -9,14 +9,14 @@ describe('DataStoreService', () => {
 
   describe('BillMatcherFactory', () => {
     it('creates a full text matcher', () => {
-      spyOn(service, 'createFullTextMatcher').and.callThrough()
+      vi.spyOn(service, 'createFullTextMatcher')
       const instance = service.createBillMatcher({ term: 'some', limit: 10 })
       expect(instance instanceof FullTextMatcher).toBeTruthy()
       expect(service.createFullTextMatcher).toHaveBeenCalledWith('some')
     })
 
     it('creates an ID matcher', () => {
-      spyOn(service, 'createIDTextMatcher').and.callThrough()
+      vi.spyOn(service, 'createIDTextMatcher')
       const instance = service.createBillMatcher({
         term: 'id: 32523',
         limit: 10,
@@ -26,7 +26,7 @@ describe('DataStoreService', () => {
     })
 
     it('creates an amount matcher', () => {
-      spyOn(service, 'createAmountTextMatcher').and.callThrough()
+      vi.spyOn(service, 'createAmountTextMatcher')
       const instance = service.createBillMatcher({
         term: 'betrag: 325.23',
         limit: 10,

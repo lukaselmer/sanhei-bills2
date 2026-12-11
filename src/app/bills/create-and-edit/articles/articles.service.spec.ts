@@ -37,7 +37,7 @@ describe('ArticlesService', () => {
   }
 
   beforeEach(() => {
-    spyOn(dataStoreServiceMock, 'loadData')
+    vi.spyOn(dataStoreServiceMock, 'loadData')
     service = new ArticlesService(dataStoreServiceMock)
   })
 

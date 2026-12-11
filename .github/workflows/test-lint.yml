@@ -13,6 +13,7 @@ jobs:
           bun-version-file: .tool-versions
 
       - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium-headless-shell
       - run: npm ci
         working-directory: functions
 

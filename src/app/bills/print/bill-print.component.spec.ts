@@ -64,7 +64,7 @@ describe('BillPrintComponent', () => {
 
   it('renders the title and calls markAsPrinted', fakeAsync(() => {
     const service: BillsService = TestBed.inject(BillsService)
-    spyOn(service, 'markAsPrinted')
+    vi.spyOn(service, 'markAsPrinted')
 
     fixture.detectChanges()
     tick(11)

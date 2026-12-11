@@ -21,7 +21,6 @@
     "target": "ES2022",
     "module": "es2020",
     "noImplicitAny": true,
-    "typeRoots": ["node_modules/@types"],
     "useDefineForClassFields": false
   },
   "angularCompilerOptions": {

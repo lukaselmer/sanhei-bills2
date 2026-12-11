@@ -9,7 +9,7 @@ describe('paymentInfo', () => {
     )
 
     expect(creditor).toEqual(
-      jasmine.objectContaining({
+      expect.objectContaining({
         address: 'Georg-Kempf-Strasse',
         buildingNumber: '26',
         zip: '8046',

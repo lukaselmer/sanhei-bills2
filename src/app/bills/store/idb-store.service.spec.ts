@@ -18,21 +18,9 @@ describe('IDBStoreService', () => {
     indexedDB.deleteDatabase('sanheiBilling')
   })
 
-  it('should store and read bills in the db', (done: any) => {
-    new IDBStoreService().loadFromIDB('bills').then((billsBeforeStore) => {
-      expect(billsBeforeStore).toEqual({})
-      new IDBStoreService()
-        .storeInIDB('bills', billsMock)
-        .then(() => {
-          new IDBStoreService()
-            .loadFromIDB('bills')
-            .then((bills) => {
-              expect(bills).toEqual(billsMock)
-              done()
-            })
-            .catch((e) => fail(e))
-        })
-        .catch((e) => fail(e))
-    })
+  it('should store and read bills in the db', async () => {
+    expect(await new IDBStoreService().loadFromIDB('bills')).toEqual({})
+    await new IDBStoreService().storeInIDB('bills', billsMock)
+    expect(await new IDBStoreService().loadFromIDB('bills')).toEqual(billsMock)
   })
 })

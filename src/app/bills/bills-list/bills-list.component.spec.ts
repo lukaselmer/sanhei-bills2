@@ -53,11 +53,11 @@ describe('BillsListComponent', () => {
   }))
 
   describe('construction', () => {
-    it('reads the params from the activated route', fakeAsync(() => {
+    it('reads the params from the activated route', async () => {
       const router: Router = TestBed.inject(Router)
       const service: BillsService = TestBed.inject(BillsService)
-      spyOn(service, 'search').and.callThrough()
-      router.navigate(['/bills'], {
+      vi.spyOn(service, 'search')
+      await router.navigate(['/bills'], {
         queryParams: {
           q: 'some',
           limit: 77,
@@ -65,18 +65,18 @@ describe('BillsListComponent', () => {
       })
       fixture = TestBed.createComponent(BillsListComponent)
       component = fixture.componentInstance
-      tick()
       fixture.detectChanges()
-      tick(100)
-      expect(service.search).toHaveBeenCalledWith({
-        term: 'some',
-        limit: 77,
-      })
+      await vi.waitFor(() =>
+        expect(service.search).toHaveBeenCalledWith({
+          term: 'some',
+          limit: 77,
+        }),
+      )
       expect((component as any).searchTermStream.getValue()).toEqual({
         term: 'some',
         limit: 77,
       })
-    }))
+    })
   })
 
   describe('behaviour', () => {
@@ -139,7 +139,7 @@ describe('BillsListComponent', () => {
         term: '',
         limit: 10,
       })
-      spyOn(router, 'navigate').and.returnValue(Promise.resolve(true))
+      vi.spyOn(router, 'navigate').mockReturnValue(Promise.resolve(true))
       const compiled = fixture.debugElement.nativeElement
       const element = compiled.querySelector('input')
       element.value = 'Some'
@@ -152,7 +152,7 @@ describe('BillsListComponent', () => {
     it('should load more bills', fakeAsync(() => {
       fixture.detectChanges()
       const router: Router = TestBed.inject(Router)
-      spyOn(router, 'navigate').and.returnValue(Promise.resolve(true))
+      vi.spyOn(router, 'navigate').mockReturnValue(Promise.resolve(true))
       const compiled = fixture.debugElement.nativeElement
       const element = compiled.querySelector('.load-more button')
       element.dispatchEvent(new Event('click'))
@@ -164,7 +164,7 @@ describe('BillsListComponent', () => {
     it('should edit the bills', fakeAsync(() => {
       const router: Router = TestBed.inject(Router)
       fixture.detectChanges()
-      spyOn(router, 'navigate').and.returnValue(Promise.resolve(true))
+      vi.spyOn(router, 'navigate').mockReturnValue(Promise.resolve(true))
       const compiled = fixture.debugElement.nativeElement
       const element = compiled.querySelector('.bill mat-card-title')
       element.dispatchEvent(new Event('click'))

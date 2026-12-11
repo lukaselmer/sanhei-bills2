@@ -75,8 +75,8 @@ describe('BillEditComponent', () => {
 
   it('submits the form', () => {
     const service: BillsService = TestBed.inject(BillsService)
-    spyOn(service, 'updateBill')
-    const abortSpy = spyOn(component, 'navigateToIndex').and.returnValue()
+    vi.spyOn(service, 'updateBill')
+    const abortSpy = vi.spyOn(component, 'navigateToIndex').mockReturnValue()
 
     const compiled = fixture.debugElement.nativeElement
     const element = compiled.querySelector('form')
@@ -91,7 +91,7 @@ describe('BillEditComponent', () => {
   it('aborts editing', fakeAsync(() => {
     const router: Router = TestBed.inject(Router)
     fixture.detectChanges()
-    spyOn(router, 'navigate').and.returnValue(Promise.resolve(true))
+    vi.spyOn(router, 'navigate').mockReturnValue(Promise.resolve(true))
     const compiled = fixture.debugElement.nativeElement
     component.navigateToIndex()
     expect(router.navigate).toHaveBeenCalledWith(['bills'])

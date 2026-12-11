@@ -40,7 +40,7 @@ describe('BillsService', () => {
   }
 
   beforeEach(() => {
-    spyOn(dataStoreServiceMock, 'loadData')
+    vi.spyOn(dataStoreServiceMock, 'loadData')
     service = new BillsService(dataStoreServiceMock, new BillMatcherFactory())
   })
 
@@ -116,7 +116,7 @@ describe('BillsService', () => {
     it('limits the entries to 10', waitForAsync(() => {
       const a = billMock1
       const b = billMock2
-      spyOn(service, 'getBillsStream').and.returnValue(of([a, b, a, b, a, b, a, b, a, b, a, b]))
+      vi.spyOn(service, 'getBillsStream').mockReturnValue(of([a, b, a, b, a, b, a, b, a, b, a, b]))
       service
         .search({
           term: '',
@@ -131,7 +131,7 @@ describe('BillsService', () => {
     it('searches in all entries', waitForAsync(() => {
       const a = billMock1
       const b = billMock2
-      spyOn(service, 'getBillsStream').and.returnValue(of([a, b, a, b, a, b, a, b, a, b, a, b]))
+      vi.spyOn(service, 'getBillsStream').mockReturnValue(of([a, b, a, b, a, b, a, b, a, b, a, b]))
       service
         .search({
           term: 'world',
@@ -144,8 +144,8 @@ describe('BillsService', () => {
     }))
 
     it('catches the error if there is one', waitForAsync(() => {
-      spyOn(service, 'getBillsStream').and.returnValue(of([null as any, billMock1, billMock2]))
-      spyOn(console, 'error')
+      vi.spyOn(service, 'getBillsStream').mockReturnValue(of([null as any, billMock1, billMock2]))
+      vi.spyOn(console, 'error')
       service
         .search({
           term: 'world',
@@ -177,7 +177,7 @@ describe('BillsService', () => {
     })
 
     it('updates the bill', async () => {
-      spyOn(dataStoreServiceMock, 'updateBill').and.callThrough()
+      vi.spyOn(dataStoreServiceMock, 'updateBill')
       await service.updateBill(billMock1 as any)
       expect(dataStoreServiceMock.updateBill).toHaveBeenCalledWith(billMock1)
     })
@@ -185,7 +185,7 @@ describe('BillsService', () => {
 
   describe('delete bill', () => {
     it('deletes the bill', async () => {
-      spyOn(dataStoreServiceMock, 'deleteBill').and.callThrough()
+      vi.spyOn(dataStoreServiceMock, 'deleteBill')
       await service.deleteBill(billMock1)
       expect(dataStoreServiceMock.deleteBill).toHaveBeenCalledWith({
         ...billMock1,
@@ -196,7 +196,7 @@ describe('BillsService', () => {
 
   describe('mark bill as printed', () => {
     it('marks the bill as printed', async () => {
-      spyOn(dataStoreServiceMock, 'updateBill').and.callThrough()
+      vi.spyOn(dataStoreServiceMock, 'updateBill')
       const bill = billVariant({
         billedAt: '',
       })
@@ -206,7 +206,7 @@ describe('BillsService', () => {
     })
 
     it('does not mark a bill if it was printed already', async () => {
-      spyOn(dataStoreServiceMock, 'updateBill').and.callThrough()
+      vi.spyOn(dataStoreServiceMock, 'updateBill')
       const bill = billVariant({
         billedAt: '2017-05-22',
       })

@@ -36,9 +36,9 @@ describe('DataStoreService', () => {
 
   beforeEach(() => {
     service = new DataStoreService(authMock, angularFireMock, idbMock, firebaseDbServiceMock)
-    const spy = spyOn(service, 'loadData')
+    const loadDataSpy = vi.spyOn(service, 'loadData').mockResolvedValue(undefined)
     billsService = new BillsService(service, new BillMatcherFactory())
-    spy.and.callThrough()
+    loadDataSpy.mockRestore()
   })
 
   describe('loadData', () => {
@@ -50,10 +50,10 @@ describe('DataStoreService', () => {
         },
       }
       expect(1).toBe(1)
-      spyOn(idbMock, 'loadFromIDB').and.returnValue(Promise.resolve({}))
-      spyOn(idbMock, 'storeInIDB').and.callThrough()
-      spyOn(firebaseDbServiceMock, 'dbDownloadAllBills').and.returnValues(resolveSnapshot(db))
-      spyOn(firebaseDbServiceMock, 'dbObserveBills').and.returnValue(of([]))
+      vi.spyOn(idbMock, 'loadFromIDB').mockReturnValue(Promise.resolve({}))
+      vi.spyOn(idbMock, 'storeInIDB')
+      vi.spyOn(firebaseDbServiceMock, 'dbDownloadAllBills').mockReturnValueOnce(resolveSnapshot(db))
+      vi.spyOn(firebaseDbServiceMock, 'dbObserveBills').mockReturnValue(of([]))
 
       service.loadData().then(() => {
         expect(idbMock.loadFromIDB).toHaveBeenCalledTimes(1)
@@ -83,10 +83,10 @@ describe('DataStoreService', () => {
           5: { id: 5, name: 'B5', deletedAt: 12345 },
         },
       }
-      spyOn(idbMock, 'loadFromIDB').and.returnValue(Promise.resolve({}))
-      spyOn(idbMock, 'storeInIDB').and.callThrough()
-      spyOn(firebaseDbServiceMock, 'dbDownloadAllBills').and.returnValues(resolveSnapshot(db))
-      spyOn(firebaseDbServiceMock, 'dbObserveBills').and.returnValue(of([]))
+      vi.spyOn(idbMock, 'loadFromIDB').mockReturnValue(Promise.resolve({}))
+      vi.spyOn(idbMock, 'storeInIDB')
+      vi.spyOn(firebaseDbServiceMock, 'dbDownloadAllBills').mockReturnValueOnce(resolveSnapshot(db))
+      vi.spyOn(firebaseDbServiceMock, 'dbObserveBills').mockReturnValue(of([]))
 
       service.loadData().then(() => {
         expect(idbMock.storeInIDB).toHaveBeenCalledWith('bills', {
@@ -102,7 +102,7 @@ describe('DataStoreService', () => {
     }))
 
     it('should not load partial data from firebase if there is a cache', waitForAsync(() => {
-      spyOn(idbMock, 'loadFromIDB').and.returnValues(
+      vi.spyOn(idbMock, 'loadFromIDB').mockReturnValueOnce(
         Promise.resolve({
           1: {
             id: 1,
@@ -118,8 +118,8 @@ describe('DataStoreService', () => {
           },
         }),
       )
-      spyOn(idbMock, 'storeInIDB').and.callThrough()
-      spyOn(firebaseDbServiceMock, 'dbObserveBills').and.returnValues(
+      vi.spyOn(idbMock, 'storeInIDB')
+      vi.spyOn(firebaseDbServiceMock, 'dbObserveBills').mockReturnValueOnce(
         of([
           {
             id: 2,
@@ -182,7 +182,7 @@ describe('DataStoreService', () => {
     }))
 
     it('should delete entries marked as deleted', waitForAsync(() => {
-      spyOn(idbMock, 'loadFromIDB').and.returnValues(
+      vi.spyOn(idbMock, 'loadFromIDB').mockReturnValueOnce(
         Promise.resolve({
           1: {
             id: 1,
@@ -196,8 +196,8 @@ describe('DataStoreService', () => {
           },
         }),
       )
-      spyOn(idbMock, 'storeInIDB').and.callThrough()
-      spyOn(firebaseDbServiceMock, 'dbObserveBills').and.returnValues(
+      vi.spyOn(idbMock, 'storeInIDB')
+      vi.spyOn(firebaseDbServiceMock, 'dbObserveBills').mockReturnValueOnce(
         of([
           {
             id: 1,
@@ -231,7 +231,7 @@ describe('DataStoreService', () => {
   describe('updateBill', () => {
     describe('when online', () => {
       it('updates the bill in firebase', waitForAsync(async () => {
-        spyOn(idbMock, 'loadFromIDB').and.returnValues(
+        vi.spyOn(idbMock, 'loadFromIDB').mockReturnValueOnce(
           Promise.resolve({
             1: {
               id: 1,
@@ -245,15 +245,8 @@ describe('DataStoreService', () => {
             },
           }),
         )
-        spyOn(idbMock, 'storeInIDB').and.callThrough()
-        let latestId: any
-        let latestUpdatedBill: any
-        spyOn(firebaseDbServiceMock, 'dbUpdateBill').and.callFake(
-          (_db: any, billWithId: { id: string }, newBill: Bill) => {
-            latestId = billWithId.id
-            latestUpdatedBill = newBill
-          },
-        )
+        vi.spyOn(idbMock, 'storeInIDB')
+        vi.spyOn(firebaseDbServiceMock, 'dbUpdateBill')
         await service.loadData()
         const bills = await lastValueFrom(billsService.getBillsStream().pipe(first()))
         const latestBill: Bill = { ...bills[0], title: 'newTitle' }
@@ -263,8 +256,6 @@ describe('DataStoreService', () => {
           { id: latestBill.id },
           latestBill,
         )
-        expect(latestId).toEqual(latestBill.id)
-        expect(latestUpdatedBill).toEqual(latestBill)
       }))
     })
   })
