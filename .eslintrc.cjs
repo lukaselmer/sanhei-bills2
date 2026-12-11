@@ -7,8 +7,6 @@ module.exports = {
       files: ['*.ts'],
       parser: '@typescript-eslint/parser',
       parserOptions: {
-        project: ['tsconfig.json', 'tsconfig.app.json', 'tsconfig.spec.json'],
-        createDefaultProgram: true,
         projectService: true,
         tsconfigRootDir: __dirname,
       },

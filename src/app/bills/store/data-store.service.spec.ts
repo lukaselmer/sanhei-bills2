@@ -257,7 +257,7 @@ describe('DataStoreService', () => {
         await service.loadData()
         const bills = await lastValueFrom(billsService.getBillsStream().pipe(first()))
         const latestBill: Bill = { ...bills[0], title: 'newTitle' }
-        await service.updateBill(latestBill as any)
+        await service.updateBill(latestBill)
         expect(firebaseDbServiceMock.dbUpdateBill).toHaveBeenCalledWith(
           angularFireMock,
           { id: latestBill.id },
