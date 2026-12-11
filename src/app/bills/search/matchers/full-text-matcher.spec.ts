@@ -30,7 +30,7 @@ describe('FullTextMatcher', () => {
     const variant = billVariant({
       address: 'A street',
     })
-    expect(match('street', bill)).toBeFalsy()
+    expect(match('street', variant)).toBeFalsy()
   })
 
   it('matches the beginning of the id and uid', () => {

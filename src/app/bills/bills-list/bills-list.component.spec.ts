@@ -1,4 +1,4 @@
-import { ComponentFixture, fakeAsync, inject, TestBed, tick, waitForAsync } from '@angular/core/testing'
+import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angular/core/testing'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { Router } from '@angular/router'
 import { RouterTestingModule } from '@angular/router/testing'
@@ -108,10 +108,6 @@ describe('BillsListComponent', () => {
       const compiled = fixture.debugElement.nativeElement
       const element = compiled.querySelector('mat-card')
       expect(element).not.toBe(null)
-
-      function line(lineNumber: number): string {
-        return element.querySelector(`[md-line]:nth-child(${lineNumber})`).textContent.trim()
-      }
 
       function queryContent(query: string): string {
         return element.querySelector(query).textContent.trim()

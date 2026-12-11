@@ -1,4 +1,4 @@
-import { ComponentFixture, fakeAsync, inject, TestBed, tick, waitForAsync } from '@angular/core/testing'
+import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angular/core/testing'
 import { ReactiveFormsModule } from '@angular/forms'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { ActivatedRoute, Router } from '@angular/router'
@@ -36,7 +36,7 @@ describe('BillEditComponent', () => {
               expect(id).toEqual(bill.id)
               return of(bill)
             },
-            updateBill: (billToUpdate: EditedBill): void => undefined,
+            updateBill: (_billToUpdate: EditedBill): void => undefined,
           },
         },
         {
@@ -76,7 +76,7 @@ describe('BillEditComponent', () => {
   it('submits the form', () => {
     const service: BillsService = TestBed.inject(BillsService)
     vi.spyOn(service, 'updateBill')
-    const abortSpy = vi.spyOn(component, 'navigateToIndex').mockReturnValue()
+    vi.spyOn(component, 'navigateToIndex').mockReturnValue()
 
     const compiled = fixture.debugElement.nativeElement
     const element = compiled.querySelector('form')
@@ -92,7 +92,6 @@ describe('BillEditComponent', () => {
     const router: Router = TestBed.inject(Router)
     fixture.detectChanges()
     vi.spyOn(router, 'navigate').mockReturnValue(Promise.resolve(true))
-    const compiled = fixture.debugElement.nativeElement
     component.navigateToIndex()
     expect(router.navigate).toHaveBeenCalledWith(['bills'])
   }))

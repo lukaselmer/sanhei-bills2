@@ -10,14 +10,6 @@ import { type DataSnapshot } from 'firebase/database'
 describe('DataStoreService', () => {
   let service: DataStoreService
   let billsService: BillsService
-  const billMock: Bill = {
-    id: 1234,
-    uid: '17071234',
-    address: 'Adresszeile 1\nAdressezeile 2',
-    title: 'Objekt: Adresse',
-    descriptionTitle: 'Zusatz',
-  } as any
-  const billsMock = [billMock, billMock]
   const authMock: any = { currentUser: () => Promise.resolve({ a: 'mock user' }) }
   const angularFireMock: any = {
     list: () => of([]),

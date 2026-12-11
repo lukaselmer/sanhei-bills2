@@ -11,7 +11,7 @@
     "pretty": true,
     "strict": true,
     "outDir": "./dist/out-tsc",
-    "baseUrl": "src",
+    "paths": { "*": ["./src/*"] },
     "sourceMap": true,
     "declaration": false,
     "moduleResolution": "bundler",

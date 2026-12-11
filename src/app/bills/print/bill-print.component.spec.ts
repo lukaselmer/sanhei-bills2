@@ -1,8 +1,8 @@
 import { DecimalPipe } from '@angular/common'
-import { ComponentFixture, fakeAsync, inject, TestBed, tick, waitForAsync } from '@angular/core/testing'
+import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angular/core/testing'
 import { ReactiveFormsModule } from '@angular/forms'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
-import { ActivatedRoute, Router } from '@angular/router'
+import { ActivatedRoute } from '@angular/router'
 import { RouterTestingModule } from '@angular/router/testing'
 import { articleVariant } from '../article.mock'
 import { billVariant } from '../bill.mock'
@@ -13,7 +13,6 @@ import { BillPrintComponent } from './bill-print.component'
 import { of, type Observable } from 'rxjs'
 
 describe('BillPrintComponent', () => {
-  let component: BillPrintComponent
   let fixture: ComponentFixture<BillPrintComponent>
 
   const bill = billVariant({
@@ -59,7 +58,6 @@ describe('BillPrintComponent', () => {
 
   beforeEach(fakeAsync(() => {
     fixture = TestBed.createComponent(BillPrintComponent)
-    component = fixture.componentInstance
   }))
 
   it('renders the title and calls markAsPrinted', fakeAsync(() => {
@@ -79,7 +77,6 @@ describe('BillPrintComponent', () => {
   it('renders page breaks', fakeAsync(() => {
     fixture.detectChanges()
     const compiled: HTMLElement = fixture.debugElement.nativeElement
-    const element: HTMLHeadingElement = compiled.querySelector('h1') as HTMLHeadingElement
     expect(compiled.innerText).not.toMatch('Übertrag')
     tick(5)
     expect(compiled.innerText).not.toMatch('Übertrag')

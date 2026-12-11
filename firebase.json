@@ -6,7 +6,7 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "public": "dist/browser",
-    "predeploy": ["bun install --frozen-lockfile && bun run build-prod"],
+    "predeploy": ["bun install --frozen-lockfile && bun run build"],
     "headers": [
       {
         "source": "**",

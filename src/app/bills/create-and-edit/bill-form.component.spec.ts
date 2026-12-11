@@ -1,4 +1,4 @@
-import { ComponentFixture, fakeAsync, inject, TestBed, tick, waitForAsync } from '@angular/core/testing'
+import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angular/core/testing'
 import { ReactiveFormsModule } from '@angular/forms'
 import { NoopAnimationsModule } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
@@ -15,7 +15,6 @@ import { BillFormComponent } from './bill-form.component'
 import { of, type Observable } from 'rxjs'
 
 describe('BillFormComponent', () => {
-  let component: BillEditComponent
   let fixture: ComponentFixture<BillEditComponent>
 
   const bill = billVariant({
@@ -37,7 +36,7 @@ describe('BillFormComponent', () => {
               expect(id).toEqual(bill.id)
               return of(bill)
             },
-            updateBill: (billToUpdate: Bill): void => undefined,
+            updateBill: (_billToUpdate: Bill): void => undefined,
           },
         },
         {
@@ -69,7 +68,6 @@ describe('BillFormComponent', () => {
 
   beforeEach(fakeAsync(() => {
     fixture = TestBed.createComponent(BillEditComponent)
-    component = fixture.componentInstance
     fixture.detectChanges()
     tick(1)
   }))

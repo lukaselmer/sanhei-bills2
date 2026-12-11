@@ -1,10 +1,4 @@
 import { AddressView } from './address-view'
-import { Article } from './article'
-import { ArticleView } from './article-view'
-import { articleVariant } from './article.mock'
-import { Bill } from './bill'
-import { BillView } from './bill-view'
-import { billVariant } from './bill.mock'
 
 function addressView(address = '1\n2\n3\n4\n5') {
   return new AddressView(address)

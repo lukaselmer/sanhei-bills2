@@ -21,7 +21,7 @@ jobs:
 
       - run: npm run ci
         working-directory: functions
-      - run: bun run ci-before-build
+      - run: bun run ready
       - uses: 'google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed' # v2.1.13
         with:
           credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_SANHEI_BILLS }}'

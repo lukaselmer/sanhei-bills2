@@ -31,8 +31,8 @@ export async function paymentInfo(bill: BillView): Promise<Data> {
 
 function streetAndBuildingNumber(line: string) {
   const match = /^(?<street>.+)\s(?<buildingNumber>\d\S{0,15})$/.exec(line.trim())
-  return match?.groups ?
-      { address: match.groups['street'], buildingNumber: match.groups['buildingNumber'] }
+  return match?.groups
+    ? { address: match.groups['street'], buildingNumber: match.groups['buildingNumber'] }
     : { address: line }
 }
 

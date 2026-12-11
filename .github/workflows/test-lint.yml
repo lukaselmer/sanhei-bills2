@@ -19,4 +19,4 @@ jobs:
 
       - run: npm run ci
         working-directory: functions
-      - run: bun run ci
+      - run: bun run ready

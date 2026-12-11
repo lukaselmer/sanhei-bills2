@@ -1,4 +1,3 @@
-import { Article } from './article'
 import { ArticleView } from './article-view'
 import { articleVariant } from './article.mock'
 import { Bill } from './bill'

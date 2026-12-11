@@ -5,7 +5,6 @@ import { ArticlesService } from './articles.service'
 import { of } from 'rxjs'
 
 describe('ArticlesService', () => {
-  let service: ArticlesService
   const billMock1 = billVariant({
     id: '1',
     uid: 1001,
@@ -38,10 +37,9 @@ describe('ArticlesService', () => {
 
   beforeEach(() => {
     vi.spyOn(dataStoreServiceMock, 'loadData')
-    service = new ArticlesService(dataStoreServiceMock)
   })
 
-  it('runs but does nothing', () => {
-    expect(true).toBeTruthy()
+  it('can be created', () => {
+    expect(new ArticlesService(dataStoreServiceMock)).toBeTruthy()
   })
 })

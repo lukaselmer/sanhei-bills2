@@ -2,8 +2,6 @@ import { billVariant } from '../../bill.mock'
 import { Bill } from './../../bill'
 import { AmountMatcher } from './amount-matcher'
 
-const bill = billVariant({})
-
 function match(id: number, potentialMatchingBill: Bill) {
   return new AmountMatcher(id).matches(potentialMatchingBill)
 }

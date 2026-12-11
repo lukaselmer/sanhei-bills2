@@ -1,0 +1,48 @@
+import { defineConfig } from 'vite-plus'
+
+export default defineConfig({
+  fmt: {
+    printWidth: 105,
+    semi: false,
+    singleQuote: true,
+    proseWrap: 'always',
+    sortPackageJson: true,
+    ignorePatterns: [
+      '**/dist/**',
+      '**/lib/**',
+      '**/__screenshots__/**',
+      'bun.lock',
+      'functions/package-lock.json',
+    ],
+  },
+  lint: {
+    plugins: ['typescript', 'unicorn', 'oxc', 'import', 'promise'],
+    categories: { correctness: 'error' },
+    env: { builtin: true, browser: true },
+    ignorePatterns: ['**/dist/**', '**/lib/**', '**/node_modules/**'],
+    options: { typeAware: true },
+    rules: {
+      curly: ['error', 'multi-or-nest'],
+      'max-classes-per-file': ['error', 1],
+      'no-extra-bind': 'error',
+      'no-new-func': 'error',
+      'no-param-reassign': 'error',
+      'no-redeclare': 'error',
+      'no-sequences': 'error',
+      'no-template-curly-in-string': 'error',
+      'no-unused-expressions': 'error',
+      'prefer-object-spread': 'error',
+      'import/no-duplicates': 'error',
+      'typescript/array-type': ['error', { default: 'array' }],
+      'typescript/consistent-type-definitions': 'error',
+      'typescript/explicit-member-accessibility': ['error', { accessibility: 'no-public' }],
+      'typescript/no-require-imports': 'error',
+      'typescript/no-this-alias': 'error',
+      'typescript/prefer-readonly': 'error',
+      'unicorn/prefer-ternary': 'error',
+      'typescript/await-thenable': 'off',
+      'typescript/no-floating-promises': 'off',
+      'typescript/unbound-method': 'off',
+    },
+  },
+})
