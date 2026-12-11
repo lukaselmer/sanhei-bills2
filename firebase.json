@@ -6,7 +6,7 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "public": "dist/browser",
-    "predeploy": ["yarn install && yarn run build-prod"],
+    "predeploy": ["bun install --frozen-lockfile && bun run build-prod"],
     "headers": [
       {
         "source": "**",
@@ -28,7 +28,7 @@
     "rewrites": [{ "source": "**", "destination": "/index.html" }]
   },
   "functions": {
-    "predeploy": ["cd functions && yarn install && yarn build && cd .."],
+    "predeploy": ["cd functions && npm ci && npm run build && cd .."],
     "source": "functions"
   }
 }

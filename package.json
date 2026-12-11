@@ -9,18 +9,17 @@
     "deploy-main": "firebase use main && firebase deploy",
     "ng": "ng",
     "start": "ng serve --host sanhei-bills.localhost --open",
-    "ci": "yarn run ci-before-build && yarn run build-prod",
-    "ci-before-build": "yarn run lint && yarn run ci-test",
+    "ci": "bun run ci-before-build && bun run build-prod",
+    "ci-before-build": "bun run lint && bun run ci-test",
     "build": "ng build",
     "build-prod": "ng build --configuration production --progress false",
     "build-watch": "ng build --watch",
-    "lint": "yarn run ng-lint && yarn run prettier",
+    "lint": "bun run ng-lint && bun run prettier",
     "ng-lint": "ng lint --fix true",
     "prettier": "prettier --list-different --write '**/*.{ts,js,json,md,scss,html}'",
     "e2e": "ng e2e",
     "test": "ng test",
-    "ci-test": "ng test --watch=false --progress false --code-coverage",
-    "update-browserlist": "yarn up -R caniuse-lite"
+    "ci-test": "ng test --watch=false --progress false --code-coverage"
   },
   "repository": "lukaselmer/sanhei-bills2",
   "dependencies": {
@@ -89,11 +88,13 @@
     "typescript": "~5.9.3",
     "vite": "~5.4.11"
   },
-  "greenkeeper": {
-    "ignore": [
-      "typescript"
-    ]
-  },
   "prettier": "@lukaselmer/prettier-config",
-  "packageManager": "yarn@4.18.1+sha512.b2e1e7524f654f2749d32b4ebcb4622473cb5bcbc485df2007e12a154e50162a4d795526768bc5f5b8f81717bfd79deb2472813d86fb5ae2eb551fa9c872b08f"
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.4.4",
+      "onFail": "download"
+    }
+  },
+  "trustedDependencies": []
 }
