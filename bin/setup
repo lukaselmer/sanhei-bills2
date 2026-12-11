@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-
-yarn install
-
-echo 'Checking if sanhei-bills.localhost is in /etc/hosts'
-grep 'sanhei-bills.localhost' /etc/hosts || echo '127.0.0.1 sanhei-bills.localhost' | sudo tee -a /etc/hosts
-which mdl || gem install mdl
-ln -s ../../bin/fix .git/hooks/pre-commit

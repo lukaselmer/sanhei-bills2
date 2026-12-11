@@ -37,9 +37,6 @@ testem.log
 # Optional npm cache directory
 .npm
 
-# Optional eslint cache
-.eslintcache
-
 # Vitest browser mode failure artifacts
 __screenshots__/
 /.vitest-attachments
@@ -58,9 +55,6 @@ ssl/*.csr
 .firebase
 firebase-debug.log
 googleServiceAccountKey.json
-
-# Yarn 4
-.yarn/
 
 # AI agent worktrees
 .claude/worktrees/
