@@ -12,31 +12,35 @@ Stack (general preferences, not every app uses all of them): Vite+, TypeScript, 
 (Hono when an app needs routing/middleware or must run outside Bun), React, Vite, Vitest, OXLint, OXFmt,
 Playwright, MUI, Zod, GitHub CI
 
-This app: Angular CLI, TypeScript, Node, Yarn 4, ESLint (angular-eslint), Prettier, Karma and Jasmine,
-Firebase, GitHub CI
+This app: Angular CLI (`@angular/build`), TypeScript, Node, Bun, Vite+ (Oxlint, Oxfmt), Vitest,
+Playwright, Firebase, GitHub CI
 
 Style: async/await (no .then(), .catch()), avoid classes, The Step-down Rule
 
-Tests: Karma and Jasmine for now, co-located `*.spec.ts`. Aim for behavioral tests, not implementation.
+Tests: Vitest through the Angular CLI, in headless Chromium, co-located `*.spec.ts`. Aim for behavioral
+tests, not implementation.
 
-Package manager: Yarn 4 (`yarn install`, `yarn add <pkg>`, `yarn remove <pkg>`), never `npm` or
-`bun install`. `.yarnrc.yml` only installs versions older than 3 days and runs no install scripts
+Package manager: Bun (`bun install`, `bun add <pkg>`, `bun remove <pkg>`), never `npm`, `yarn` or `pnpm`
+at the root. `bunfig.toml` only installs versions older than 3 days, and no dependency runs install
+scripts. The functions use npm (`npm ci`, `npm install <pkg>`): Cloud Functions builds need a
+`package-lock.json`
 
-Runtime: Node (`.tool-versions`)
+Runtime: Node (`.tool-versions`) runs the Angular CLI, the Firebase CLI and the functions. Bun runs the
+scripts and `vp` (`bun --bun vp`)
 
-Everything (lint, format, test, build): `yarn run ci`, and `cd functions && yarn run ci` for the
+Everything (format, lint, test, build): `bun run ready`, and `cd functions && npm run ci` for the
 functions
 
-Lint and format (fixes what it can): `yarn run lint`
+Format and lint: `bun --bun vp check` (`bun --bun vp check --fix` to fix)
 
-Test: `yarn run ci-test` (once), `yarn test` (watch)
+Test: `bun run test` (watch), `bun run test --watch=false` (once)
 
-Build: `yarn run build-prod`
+Build: `bun run build`
 
-Dev server: `yarn start`
+Dev server: `bun run start`
 
-Lint rules live in `.eslintrc.cjs`, TypeScript strictness in `tsconfig.json`. Keep them strict: fix the
-code, don't loosen a rule or add a disable comment
+Lint and format rules live in `vite.config.ts`, TypeScript strictness in `tsconfig.json`. Keep them
+strict: fix the code, don't loosen a rule or add a disable comment
 
 Vitest: Never use jest, always use vitest
 
@@ -154,7 +158,7 @@ Git commit messages: title (max 72 characters), description (max 105 characters 
 
 Worktrees live in `.claude/worktrees/<name>`:
 `git worktree add -b feature/<yymm>-<description> .claude/worktrees/<name> origin/main`, then
-`yarn install` in it. Other sessions work in parallel: stage and commit explicit paths, never use a bare
+`bun install` in it. Other sessions work in parallel: stage and commit explicit paths, never use a bare
 `git stash`
 
 Before treating any failure as caused by your change, check whether it already fails on the default
